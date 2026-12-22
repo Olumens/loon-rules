@@ -1,0 +1,32 @@
+name: Update Loon rules
+
+on:
+  schedule:
+    # 每天北京时间 08:30（UTC 00:30）
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - run: python convert.py
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add rule/
+          if git diff --cached --quiet; then
+            echo "无变化"
+          else
+            git commit -m "chore: update loon rules $(date -u +%Y-%m-%d)"
+            git push
+          fi
