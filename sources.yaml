@@ -1,0 +1,19 @@
+# 上游规则源：只收还在持续更新的仓库
+# 格式：名称: 上游 .list 地址（classical 行格式）
+sources:
+  Telegram: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Telegram.list
+  Twitter: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Twitter.list
+  YouTube: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/YouTube.list
+  Google: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Google.list
+  Apple: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Apple.list
+  TikTok: https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/shadowrocket/tiktok.list
+  GitHub: https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/shadowrocket/gits.list
+  Gemini: https://cdn.jsdelivr.net/gh/VPSDance/ai-proxy-rules@main/rules/shadowrocket/google-ai.list
+  OpenAI: https://cdn.jsdelivr.net/gh/VPSDance/ai-proxy-rules@main/rules/shadowrocket/openai.list
+  Muse: https://cdn.jsdelivr.net/gh/VPSDance/ai-proxy-rules@main/rules/shadowrocket/meta-ai.list
+
+# 本地补充规则：上游没有或不全的，自己补在这里，转换时合并进去
+extra:
+  GoogleVoice:
+    - DOMAIN-SUFFIX,voice.google.com
+    - DOMAIN,lens.l.google.com
