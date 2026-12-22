@@ -5,9 +5,8 @@
 
 ## 上游来源（只收持续更新的仓库）
 
-- [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR)：Telegram、Twitter、YouTube、Google、Apple
-- [QuixoticHeart/rule-set](https://github.com/QuixoticHeart/rule-set)：TikTok、GitHub（每日更新）
-- [VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules)：Gemini/反重力、OpenAI、Muse（每日更新）
+- [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community)：geosite 全量域名（Telegram、Twitter、YouTube、Google、Apple、TikTok、GitHub、Gemini、OpenAI、Muse）
+- [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR)、[QuixoticHeart/rule-set](https://github.com/QuixoticHeart/rule-set)、[VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules)：同名规则集合并去重，补 IP 段和边缘域名；Antigravity 来自 VPSDance
 - GoogleVoice：本地补充（上游专用规则不全）
 
 ## 使用
@@ -18,7 +17,7 @@
 RULE-SET,https://raw.githubusercontent.com/Olumens/loon-rules/main/rule/Loon/Telegram/Telegram.list,PROXY
 ```
 
-可用规则集：Telegram、Twitter、YouTube、Google、Apple、TikTok、GitHub、Gemini、OpenAI、Muse、GoogleVoice
+可用规则集：Telegram、Twitter、YouTube、Google、Apple、TikTok、GitHub、Gemini、OpenAI、Muse、Antigravity、GoogleVoice
 
 ## 自己加规则
 

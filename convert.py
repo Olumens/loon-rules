@@ -59,6 +59,44 @@ def convert(text: str):
     return rules, dropped
 
 
+GEOSITE_BASE = "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/"
+
+
+def fetch_geosite(category: str, seen=None):
+    """递归拉取 v2fly geosite 分类，转换为 Loon 规则。"""
+    seen = seen or set()
+    if category in seen:
+        return [], {}
+    seen.add(category)
+    text = fetch(GEOSITE_BASE + category)
+    rules, dropped = [], {}
+    for raw in text.splitlines():
+        line = raw.split("#")[0].strip()
+        if not line:
+            continue
+        # 去掉 @属性（如 @cn @ads），保留域名部分
+        parts = line.split()
+        token = parts[0]
+        if token.startswith("include:"):
+            sub_rules, sub_dropped = fetch_geosite(token[8:], seen)
+            rules += sub_rules
+            for k, v in sub_dropped.items():
+                dropped[k] = dropped.get(k, 0) + v
+        elif token.startswith("full:"):
+            rules.append(f"DOMAIN,{token[5:]}")
+        elif token.startswith("domain:"):
+            rules.append(f"DOMAIN-SUFFIX,{token[7:]}")
+        elif token.startswith("keyword:"):
+            rules.append(f"DOMAIN-KEYWORD,{token[8:]}")
+        elif token.startswith("regexp:"):
+            dropped["regexp"] = dropped.get("regexp", 0) + 1
+        elif ":" in token:
+            dropped[token.split(":")[0]] = dropped.get(token.split(":")[0], 0) + 1
+        else:
+            rules.append(f"DOMAIN-SUFFIX,{token}")
+    return sorted(set(rules)), dropped
+
+
 def write_list(name: str, rules, source_url: str):
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8)))
     header = [
@@ -77,30 +115,45 @@ def write_list(name: str, rules, source_url: str):
 def main():
     cfg = yaml.safe_load((ROOT / "sources.yaml").read_text(encoding="utf-8"))
     sources = cfg.get("sources") or {}
+    geosite = cfg.get("geosite") or {}
     extra = cfg.get("extra") or {}
+    collected = {}   # name -> set(rules)
+    origin = {}      # name -> [source descriptions]
     failed = []
+
+    def add(name, rules, src):
+        collected.setdefault(name, set()).update(rules)
+        origin.setdefault(name, []).append(src)
+
+    for name, category in geosite.items():
+        try:
+            rules, dropped = fetch_geosite(category)
+        except Exception as e:
+            print(f"[FAIL] {name} (geosite): {e}")
+            failed.append(name)
+            continue
+        add(name, rules, GEOSITE_BASE + category)
+        if dropped:
+            print(f"  {name} geosite 丢弃不支持类型: {dropped}")
     for name, url in sources.items():
         try:
             rules, dropped = convert(fetch(url))
         except Exception as e:
-            print(f"[FAIL] {name}: {e}")
+            print(f"[FAIL] {name} (list): {e}")
             failed.append(name)
             continue
-        for line in extra.get(name, []):
-            if line not in rules:
-                rules.append(line)
-        rules = sorted(set(rules))
-        write_list(name, rules, url)
-        note = f" (丢弃不支持类型: {dropped})" if dropped else ""
-        print(f"[OK] {name}: {len(rules)} 条{note}")
-    # 只有本地补充、没有上游的服务
+        add(name, rules, url)
+        if dropped:
+            print(f"  {name} list 丢弃不支持类型: {dropped}")
     for name, lines in extra.items():
-        if name not in sources:
-            rules, _ = convert("\n".join(lines))
-            write_list(name, rules, "local extra rules")
-            print(f"[OK] {name}: {len(rules)} 条 (本地补充)")
+        rules, _ = convert("\n".join(lines))
+        add(name, rules, "local extra rules")
+    for name in sorted(collected):
+        rules = sorted(collected[name])
+        write_list(name, rules, " + ".join(origin[name]))
+        print(f"[OK] {name}: {len(rules)} 条")
     if failed:
-        print(f"失败: {failed}（保留旧文件不覆盖）")
+        print(f"失败: {failed}（保留旧文件不覆盖对应服务时请检查）")
         return 1
     return 0
 

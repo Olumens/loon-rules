@@ -1,16 +1,18 @@
 # NAME: TikTok
 # FORMAT: Loon
-# SOURCE: https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/shadowrocket/tiktok.list
-# UPDATED: 2026-12-22 20:40:26 (UTC+8)
-# TOTAL: 121
+# SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/tiktok + https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/shadowrocket/tiktok.list
+# UPDATED: 2026-12-22 21:08:45 (UTC+8)
+# TOTAL: 123
 
 DOMAIN,p16-tiktok-dm-sticker-sign-sg.ibyteimg.com
+DOMAIN,p16-tiktokcdn-com.akamaized.net
 DOMAIN,roovza-launches.appsflyersdk.com
 DOMAIN,roovza.inapps.appsflyersdk.com
 DOMAIN,roovza.launches.appsflyersdk.com
 DOMAIN,roovza.skadsdk.appsflyersdk.com
 DOMAIN-SUFFIX,abtest-sg-tiktok.byteoversea.com
 DOMAIN-SUFFIX,abtest-va-tiktok.byteoversea.com
+DOMAIN-SUFFIX,analytics.tiktok.com
 DOMAIN-SUFFIX,bytedapm.com
 DOMAIN-SUFFIX,byteglb.com
 DOMAIN-SUFFIX,dm-maliva16.byteoversea.com

@@ -1,9 +1,10 @@
 # NAME: Gemini
 # FORMAT: Loon
-# SOURCE: https://cdn.jsdelivr.net/gh/VPSDance/ai-proxy-rules@main/rules/shadowrocket/google-ai.list
-# UPDATED: 2026-12-22 20:40:39 (UTC+8)
-# TOTAL: 59
+# SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google-gemini + https://cdn.jsdelivr.net/gh/VPSDance/ai-proxy-rules@main/rules/shadowrocket/google-ai.list
+# UPDATED: 2026-12-22 21:08:45 (UTC+8)
+# TOTAL: 60
 
+DOMAIN,ai.google.dev
 DOMAIN,aicode.clients.google.com
 DOMAIN,aicode.clients6.google.com
 DOMAIN,aisandbox-pa-webchannel.clients6.google.com
