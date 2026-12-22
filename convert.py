@@ -22,7 +22,7 @@ OUT = ROOT / "rule" / "Loon"
 
 # Loon 支持的规则类型
 LOON_TYPES = {
-    "DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD",
+    "DOMAIN", "DOMAIN-SUFFIX",  # DOMAIN-KEYWORD 已禁用：匹配太宽
     "IP-CIDR", "IP-CIDR6", "GEOIP", "USER-AGENT", "URL-REGEX",
 }
 # 行尾可能出现的策略名，转换时去掉
@@ -87,7 +87,7 @@ def fetch_geosite(category: str, seen=None):
         elif token.startswith("domain:"):
             rules.append(f"DOMAIN-SUFFIX,{token[7:]}")
         elif token.startswith("keyword:"):
-            rules.append(f"DOMAIN-KEYWORD,{token[8:]}")
+            dropped["keyword"] = dropped.get("keyword", 0) + 1  # 关键字匹配太宽，丢弃
         elif token.startswith("regexp:"):
             dropped["regexp"] = dropped.get("regexp", 0) + 1
         elif ":" in token:

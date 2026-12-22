@@ -1,10 +1,9 @@
 # NAME: Twitter
 # FORMAT: Loon
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/twitter + https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Twitter.list
-# UPDATED: 2026-12-22 21:32:43 (UTC+8)
-# TOTAL: 27
+# UPDATED: 2026-12-22 23:13:41 (UTC+8)
+# TOTAL: 26
 
-DOMAIN-KEYWORD,twitter
 DOMAIN-SUFFIX,ads-twitter.com
 DOMAIN-SUFFIX,cms-twdigitalassets.com
 DOMAIN-SUFFIX,periscope.tv
