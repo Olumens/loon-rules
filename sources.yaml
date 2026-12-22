@@ -31,3 +31,5 @@ extra:
   GoogleVoice:
     - DOMAIN-SUFFIX,voice.google.com
     - DOMAIN,lens.l.google.com
+  Antigravity:
+    - DOMAIN,iosantiabuse-pa.googleapis.com

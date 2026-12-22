@@ -1,7 +1,7 @@
 # NAME: Twitter
 # FORMAT: Loon
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/twitter + https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Twitter.list
-# UPDATED: 2026-12-22 21:22:49 (UTC+8)
+# UPDATED: 2026-12-22 21:32:43 (UTC+8)
 # TOTAL: 27
 
 DOMAIN-KEYWORD,twitter
