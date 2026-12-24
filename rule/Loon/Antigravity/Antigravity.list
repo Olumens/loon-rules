@@ -1,7 +1,7 @@
 # NAME: Antigravity
 # FORMAT: Loon
 # SOURCE: https://cdn.jsdelivr.net/gh/VPSDance/ai-proxy-rules@main/rules/shadowrocket/google-ai.list + local extra rules
-# UPDATED: 2026-12-23 12:52:14 (UTC+8)
+# UPDATED: 2026-12-24 09:50:12 (UTC+8)
 # TOTAL: 60
 
 DOMAIN,aicode.clients.google.com
