@@ -1,7 +1,7 @@
 # NAME: Telegram
 # FORMAT: Loon
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/telegram + https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Telegram.list
-# UPDATED: 2026-12-24 14:38:31 (UTC+8)
+# UPDATED: 2026-12-25 14:53:40 (UTC+8)
 # TOTAL: 28
 
 DOMAIN-SUFFIX,cdn-telegram.org
